@@ -31,9 +31,9 @@ The <b>attachService</b> action is special. It is used to import, or to inject a
       "parameters": {
         "pluginName": "CruiseS3",
         "action": "attachService",
-        "attach": "Samples/DB/SelectAllDelete",
-        "deleteService.CUSTOMERINDEX": "IIndex:0000000000001002",
-        "service": "Samples/DB/S3AttachDelete",
+        "attach": "ServiceNameToAttach",
+        "deleteService.CUSTOMERINDEX": "0000000000001002",
+        "service": "thisService",
         "connectionName": "CruiseS3",
         "bucketName": "cruisesamplebucket"
       }

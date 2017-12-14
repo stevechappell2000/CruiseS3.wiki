@@ -18,6 +18,100 @@ The CruiseS3 plugin supports the following actions;
 
 The first three actions are "Standard Plugin" functions. While a plugin is not required to support them, it is highly recommended. The remainder of the actions (all prefixed with s3) are considered plugin specific and are generally the commands that are used by the application developers to perform some action.
 
+<b>Sample Request</b>: Below assumes you have already created a connection.
+````
+{
+  "parameters": {
+    "name": "CruiseDirector",
+    "id": "Generated"
+  },
+  "services": [
+    {
+      "parameters": {
+        "pluginName": "CruiseS3",
+        "action": "s3ListBuckets",
+        "service": "~UUID",
+        "connectionName": "MyAWSConnection",
+        "bucketName": "Yourbucket"
+      }
+    }
+  ],
+  "credentials": {
+    "parameters": {
+      "username": "admin",
+      "password": "admin"
+    }
+  }
+}
+````
+If you want to insure that a connection is always available, then you can simply add another service to your request;
+
+````
+{
+  "parameters": {
+    "name": "CruiseDirector",
+    "id": "Generated"
+  },
+  "services": [
+    {
+      "parameters": {
+        "pluginName": "CruiseS3",
+        "action": "s3Connect",
+        "service": "~UUID",
+        "connectionName": "MyAWSConnection",
+        "accessKey": "xxxxxxxxx",
+        "secretKey": "xxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "region": "us-west-2",
+        "bucketName": "Yourbucket"
+      }
+    },
+    {
+      "parameters": {
+        "pluginName": "CruiseS3",
+        "action": "s3ListBuckets",
+        "service": "~UUID",
+        "connectionName": "MyAWSConnection",
+        "bucketName": "Yourbucket"
+      }
+    }
+  ],
+  "credentials": {
+    "parameters": {
+      "username": "admin",
+      "password": "admin"
+    }
+  }
+}
+````
+In the above, we first perform an s3Connect, then we perform s3ListBuckets action. The result from this request will look something like;
+````
+{
+    "test.s3Connect": {
+        "AWSConnection": "true"
+    },
+    "test.s3ListBuckets": [
+        {
+            "name": "cruisesamplebucket",
+            "owner": {
+                "displayName": "stevechappell2000",
+                "id": "c97123d5...568bd9ba"
+            },
+            "creationDate": 1512600629000
+        },
+        {
+            "name": "elasticbeanstalk-us-west-2-327888233030",
+            "owner": {
+                "displayName": "stevechappell2000",
+                "id": "c97123d...8bd9ba"
+            },
+            "creationDate": 1476640880000
+        }
+    ]
+}
+````
+
+
+
 The <b>attachService</b> action is special. It is used to import, or to inject additional services into the request. The injected service(s) must reside in S3, as this is the plugin being asked to perform the attach, other plugins also support this action - such as CruiseDBPlugin (so you can attach services stored in a database), etc.
 
 ````

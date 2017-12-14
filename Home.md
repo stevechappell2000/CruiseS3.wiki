@@ -47,4 +47,4 @@ The <b>attachService</b> action is special. It is used to import, or to inject a
   }
 }
 ````
-the above is a sample S3 request with an attach action. 
+the above is a sample S3 request with an attach action. Since the "services" object is an array of services, the attach action will retrieve the named S3 Object, parse out all the services and append them to the "services" array directly after the attach action service.

@@ -109,7 +109,7 @@ In the above, we first perform an s3Connect, then we perform s3ListBuckets actio
     ]
 }
 ````
-
+In this example we are always passing the s3Connect action. This is a good practice as the plugin will only connect if the "connectionName": "MyAWSConnection" does not already exist in its connect pool. So passing the connect action has little impact on performance and will insure that you always have a valid connection.
 
 
 The <b>attachService</b> action is special. It is used to import, or to inject additional services into the request. The injected service(s) must reside in S3, as this is the plugin being asked to perform the attach, other plugins also support this action - such as CruiseDBPlugin (so you can attach services stored in a database), etc.

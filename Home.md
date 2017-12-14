@@ -4,7 +4,6 @@ The CuiseS3 plugin provides access to AWS S3 buckets. The Core Service Engine (C
 
 The CruiseS3 plugin supports the following actions;
 <ul>
-<li><font color="blue">info</font> - <i>getPlugin Information</i>
 <li><font color="blue">PlugInInfo</font> - <i>get information about the pluging</i>
 <li><font color="blue">echo</font> - <i>Echos the request back as response.</i>
 <li><font color="blue">attachService</font> - <i>Gets a String object from an S3 Bucket.</i>
@@ -16,3 +15,7 @@ The CruiseS3 plugin supports the following actions;
 <li>s3Put - <i>Puts an object into an S3 Bucket.</i>
 <li>s3Get - <i>Gets an object into an S3 Bucket.</i>
 </ul>
+
+The first three actions are "Standard Plugin" functions. While a plugin is not required to support them, it is highly recommended. The remainder of the actions (all prefixed with s3) are considered plugin specific and are generally the commands that are used by the application developers to perform some action.
+
+The <b>attachService</b> action is special. It is used to import, or to inject additional services into the request. The injected service(s) must reside in S3, as this is the plugin being asked to perform the attach, other plugins also support this action - such as CruiseDBPlugin (so you can attach services stored in a database), etc.

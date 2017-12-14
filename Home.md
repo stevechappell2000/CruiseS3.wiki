@@ -19,3 +19,32 @@ The CruiseS3 plugin supports the following actions;
 The first three actions are "Standard Plugin" functions. While a plugin is not required to support them, it is highly recommended. The remainder of the actions (all prefixed with s3) are considered plugin specific and are generally the commands that are used by the application developers to perform some action.
 
 The <b>attachService</b> action is special. It is used to import, or to inject additional services into the request. The injected service(s) must reside in S3, as this is the plugin being asked to perform the attach, other plugins also support this action - such as CruiseDBPlugin (so you can attach services stored in a database), etc.
+
+````
+{
+  "parameters": {
+    "name": "CruiseDirector",
+    "id": "Generated"
+  },
+  "services": [
+    {
+      "parameters": {
+        "pluginName": "CruiseS3",
+        "action": "attachService",
+        "attach": "Samples/DB/SelectAllDelete",
+        "deleteService.CUSTOMERINDEX": "IIndex:0000000000001002",
+        "service": "Samples/DB/S3AttachDelete",
+        "connectionName": "CruiseS3",
+        "bucketName": "cruisesamplebucket"
+      }
+    }
+  ],
+  "credentials": {
+    "parameters": {
+      "username": "admin",
+      "password": "admin"
+    }
+  }
+}
+````
+the above is a sample S3 request with an attach action. 
